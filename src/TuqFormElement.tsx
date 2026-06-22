@@ -1,6 +1,5 @@
-import { createRoot, Root } from 'react-dom/client';
+import { createRoot, type Root } from 'react-dom/client';
 import { TuqFormApp } from './TuqFormApp';
-import React from 'react';
 
 export class TuqFormElement extends HTMLElement {
   private reactRoot: Root | null = null;
@@ -33,18 +32,13 @@ export class TuqFormElement extends HTMLElement {
   }
 
   private render() {
-    const evaluationId = this.getAttribute('evaluation-id') || '';
-    const userId = this.getAttribute('user-id') || '';
-
     if (!this.reactRoot) {
       this.reactRoot = createRoot(this.container);
     }
 
     this.reactRoot.render(
-      <TuqFormApp 
-        evaluationId={evaluationId} 
-        userId={userId} 
-        onComplete={(payload) => this.dispatchComplete(payload)} 
+      <TuqFormApp
+        onComplete={(payload) => this.dispatchComplete(payload)}
       />
     );
   }
