@@ -8,6 +8,12 @@ interface TuqFormAppProps {
   onComplete: (data: any) => void;
 }
 
+// Cores extraídas do tema do EmoFrame (host), para manter a mesma identidade visual usada no SUS
+const PRIMARY_COLOR = '#6EA05A';
+const PRIMARY_TEXT_ON_PRIMARY = '#FCFCFC';
+const DOMAIN_BADGE_BG = '#6EA05A20';
+const DOMAIN_BADGE_TEXT = '#345E23';
+
 const DefaultProps = [
   { value: '1', label: 'Discordo Totalmente' },
   { value: '2', label: 'Discordo' },
@@ -64,7 +70,7 @@ export function TuqFormApp({ onComplete }: TuqFormAppProps) {
   if (submitted) {
     return (
       <div style={{ fontFamily: 'sans-serif', maxWidth: '800px', margin: '0 auto', padding: '2rem', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#4f46e5', marginBottom: '1rem' }}>
+        <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: PRIMARY_COLOR, marginBottom: '1rem' }}>
           Formulário enviado com sucesso!
         </h2>
         <p style={{ fontSize: '1.125rem', color: '#4b5563' }}>Obrigado por participar.</p>
@@ -94,7 +100,7 @@ export function TuqFormApp({ onComplete }: TuqFormAppProps) {
               width: '2.5rem',
               height: '0.5rem',
               borderRadius: '4px',
-              backgroundColor: index === activeStep ? '#4f46e5' : '#e5e7eb',
+              backgroundColor: index === activeStep ? PRIMARY_COLOR : '#e5e7eb',
             }}
           />
         ))}
@@ -108,7 +114,7 @@ export function TuqFormApp({ onComplete }: TuqFormAppProps) {
           <div key={q.id} style={{ border: '1px solid #e5e7eb', borderRadius: '8px', padding: '1.5rem', backgroundColor: '#f9fafb', position: 'relative' }}>
             <span style={{
               position: 'absolute', top: '10px', right: '15px',
-              backgroundColor: '#e0e7ff', color: '#4338ca', fontSize: '0.75rem',
+              backgroundColor: DOMAIN_BADGE_BG, color: DOMAIN_BADGE_TEXT, fontSize: '0.75rem',
               padding: '4px 8px', borderRadius: '4px', fontWeight: 'bold'
             }}>
               {q.dominio}
@@ -161,14 +167,14 @@ export function TuqFormApp({ onComplete }: TuqFormAppProps) {
             <button
               type="button"
               onClick={handleNext}
-              style={{ padding: '0.75rem 1.5rem', border: 'none', borderRadius: '6px', background: '#4f46e5', color: 'white', cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
+              style={{ padding: '0.75rem 1.5rem', border: 'none', borderRadius: '6px', background: PRIMARY_COLOR, color: PRIMARY_TEXT_ON_PRIMARY, cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
             >
               Próximo
             </button>
           ) : (
             <button
               type="submit"
-              style={{ padding: '0.75rem 1.5rem', border: 'none', borderRadius: '6px', background: '#4f46e5', color: 'white', cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
+              style={{ padding: '0.75rem 1.5rem', border: 'none', borderRadius: '6px', background: PRIMARY_COLOR, color: PRIMARY_TEXT_ON_PRIMARY, cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
             >
               Finalizar
             </button>
